@@ -1,0 +1,3 @@
+date,tool,task,accuracy_0_to_2,completeness_0_to_2,ease_of_editing_0_to_2,time_saved_0_to_2,notes
+,Fictional output A,Email draft,0,2,1,1,Invented a deadline
+,Fictional output B,Email draft,2,2,2,1,Flagged missing date
