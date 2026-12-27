@@ -3,3 +3,16 @@
 article{overflow-wrap:anywhere}article h2{margin-top:1.5em}article p{max-width:72ch}.latest .tile{border-top:4px solid #567CEA}nav a{padding:8px 0}button{min-height:44px}article img{max-width:100%;height:auto}article table{display:block;overflow-x:auto}.hero:not(:has(svg)){display:block}@media(max-width:600px){article{padding:18px}nav{gap:10px}}
 /* Midnight Circuit */
 :root{--navy:#0B1126;--blue:#2549B8;--violet:#5336A9;--paper:#F4F7FF}.brand{color:var(--navy);display:inline-flex;align-items:center;gap:9px}.brand::before{content:"";width:9px;height:9px;background:#8058E5;border-radius:3px;box-shadow:0 0 0 4px #E8E0FF}.hero{background:radial-gradient(ellipse at 95% 0%,rgba(167,139,250,.25),transparent 65%),linear-gradient(125deg,#0B1126,#213867);box-shadow:0 16px 38px rgba(27,47,97,.17);isolation:isolate}.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(130,177,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(130,177,255,.12) 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(90deg,transparent 15%,#000 100%)}.hero a.cta{background:#DCE9FF;color:#122453}.hero a:focus-visible{outline-color:#B7D4FF}.hero p{color:#F4F7FF}.tile{box-shadow:0 4px 16px rgba(27,47,97,.045)}.latest .tile:nth-child(3n+2){border-top-color:#8058E5}.latest .tile:nth-child(3n){border-top-color:#39A8CB}
+
+/* Article sharing: direct links plus optional browser actions. */
+.article-share{margin-top:2.25rem;padding-top:1.1rem;border-top:1px solid #DCE4F7}
+.article-share h2{margin:0 0 .75rem;font-size:1.15rem}
+.article-share-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.article-share-actions a,.article-share-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .75rem;border:1px solid #91A7D8;border-radius:8px;background:#F4F7FF;color:#183680;text-decoration:none;font:inherit;font-size:.875rem;font-weight:700;cursor:pointer}
+.article-share [hidden]{display:none!important}
+.article-share-actions a:hover,.article-share-actions button:hover{background:#E5EDFF;text-decoration:underline}
+.article-share :focus-visible{outline:3px solid #2549B8;outline-offset:2px}
+.article-share-status{color:#243A6C;font-size:.875rem;margin:.55rem 0 0}
+.article-share-status:empty{margin:0}
+.article-share-manual{display:block;margin-top:.65rem;font-size:.875rem}
+.article-share-manual input{display:block;margin:.3rem 0 0;width:100%}
