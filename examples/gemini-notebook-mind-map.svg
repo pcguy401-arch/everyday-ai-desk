@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220">
+<rect x="0" y="0" width="720" height="220" rx="18" fill="#0B1126"/>
+<g stroke="#617AB5" stroke-width="3" fill="none"><path d="M209 110H280M280 110V43H335M280 110H335M280 110V177H335"/></g>
+<g font-family="system-ui,sans-serif" font-size="27" font-weight="700"><rect x="26" y="79" width="183" height="62" rx="10" fill="#17254A" stroke="#60A5FA"/><text x="118" y="119" text-anchor="middle" fill="#F4F7FF">Water cycle</text>
+<rect x="335" y="16" width="345" height="54" rx="10" fill="#17254A"/><text x="359" y="52" fill="#60A5FA">Evaporation</text>
+<rect x="335" y="83" width="345" height="54" rx="10" fill="#17254A"/><text x="359" y="119" fill="#A78BFA">Condensation</text>
+<rect x="335" y="150" width="345" height="54" rx="10" fill="#17254A"/><text x="359" y="186" fill="#67E8F9">Precipitation</text></g></svg>
