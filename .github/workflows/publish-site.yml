@@ -2,9 +2,6 @@ name: Everyday AI Desk - scheduled site publishing
 
 on:
   workflow_dispatch:
-  schedule:
-    # 5:30 AM Trinidad time (UTC-4) = 09:30 UTC
-    - cron: "30 9 * * *"
 
 permissions:
   contents: write
