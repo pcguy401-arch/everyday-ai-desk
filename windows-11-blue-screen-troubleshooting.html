@@ -1,0 +1,146 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Use stop codes, Event Viewer, and crash dumps to find the next useful check."><title>Windows 11 keeps crashing? How to troubleshoot blue-screen and stop-code errors | Everyday AI Desk</title><link rel="stylesheet" href="/style.css"><script defer src="/analytics-consent.js"></script>
+<link rel="canonical" href="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-blue-screen-troubleshooting">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows 11 keeps crashing? How to troubleshoot blue-screen and stop-code errors | Everyday AI Desk">
+<meta property="og:description" content="Use stop codes, Event Viewer, and crash dumps to find the next useful check.">
+<meta property="og:url" content="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-blue-screen-troubleshooting">
+<meta property="og:site_name" content="Everyday AI Desk">
+<meta property="og:image" content="https://everyday-ai-desk.pcguy401.workers.dev/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Everyday AI Desk: AI news, practical guides, and tips.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script defer src="/article-share.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">EVERYDAY AI DESK</a><nav aria-label="Main navigation"><a href="/#guides">Guides</a><a href="/ai-news">AI News</a><a href="/how-tos">How To's</a><a href="/tips-and-tricks">Tips and Tricks</a><a href="/about">About</a></nav></header><main id="main" tabindex="-1"><article><span class="tag">Windows 11 guide 8 of 10</span><p><time datetime="2026-12-29">December 29, 2026</time></p><h1>Windows 11 keeps crashing? How to troubleshoot blue-screen and stop-code errors</h1><p class="byline"><small>By <a href="/about">Everyday AI Desk</a> · Reviewed <time datetime="2026-12-29">December 29, 2026</time></small></p>
+<p>A stop error can interrupt a call, drop you out of a game, or erase
+everything you typed since the last save. The screen may disappear
+before you can read it. Don’t start by reinstalling Windows: the stop
+code, crash time, and the change that came just before it are usually
+more useful than a list of random fixes.</p>
+<p>This guide is for a Windows 11 PC that still starts at least some of
+the time. If you can no longer sign in or reach the desktop, use Windows
+Recovery Environment and the boot-repair guide instead. <a
+href="https://support.microsoft.com/en-us/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors">Microsoft:
+troubleshooting Windows stop-code errors</a></p>
+<h2 id="1-protect-your-files-and-make-a-crash-record">1. Protect your
+files and make a crash record</h2>
+<p>Back up important files while Windows is stable enough to do it. Note
+where your BitLocker recovery key is stored if the device is encrypted.
+If you suspect a failing drive or the PC is overheating or repeatedly
+losing power, don’t keep forcing it through long diagnostic runs;
+prioritize the files and seek help.</p>
+<p>When it crashes again, write down or photograph the <strong>stop
+code</strong> and any filename shown. Record the time and what was
+happening: waking from sleep, joining a video call, plugging in a dock,
+or switching to a game. Note recent changes such as a driver install,
+new hardware, or a Windows update. A named module is a lead, not proof;
+it can be where Windows noticed a problem caused elsewhere. <a
+href="https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-stop-errors">Microsoft
+Learn: stop-code troubleshooting</a></p>
+<h2 id="2-check-the-record-windows-left-behind">2. Check the record
+Windows left behind</h2>
+<ol type="1">
+<li>Search Start for <strong>Event Viewer</strong> and open
+<strong>Windows Logs → System</strong>. Look around the actual crash
+time and its following restart. Where present, a
+<strong>BugCheck</strong> or system error reporting entry can supply the
+stop code and a dump-file path. You can also search Start for
+<strong>View reliability history</strong> to get a simpler
+timeline.</li>
+<li>If you see <strong>Kernel-Power, Event ID 41</strong>, read it
+correctly. Windows is saying the PC restarted without a clean shutdown.
+That can follow a stop error, power loss, a freeze followed by a forced
+shutdown, or a problem that prevented Windows from recording more
+information. It is not a diagnosis of the power supply. If a
+BugcheckCode is recorded in the event, Microsoft notes that it is
+expressed in decimal. <a
+href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart">Microsoft
+Learn: interpreting Event ID 41</a></li>
+<li>Look for dated files under <strong>%SystemRoot%\Minidump</strong>
+(usually <strong>C:\Windows\Minidump</strong>). If Windows is configured
+to write a larger dump, the configured location may instead be
+<strong>%SystemRoot%\MEMORY.DMP</strong>. Copy any useful dump before
+cleanup rather than moving or deleting the original.</li>
+</ol>
+<h3 id="optional-set-up-a-small-dump-for-the-next-crash">Optional: Set
+up a small dump for the next crash</h3>
+<p>Search for <strong>View advanced system settings</strong>, then
+choose <strong>Advanced → Startup and Recovery → Settings</strong>.
+Under the debugging information setting, choose <strong>Small memory
+dump</strong> if you specifically need a small file and your IT policy
+allows changing the setting. Leave the paging file system-managed unless
+support tells you otherwise. A sudden power cut or storage problem can
+prevent a dump, and the small dump contains less context than larger
+dump types. If a support technician asked for a particular dump type,
+follow their guidance. <a
+href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/read-small-memory-dump-file">Microsoft
+Learn: small memory dumps and configuration</a></p>
+<h3 id="optional-read-your-own-dump-with-windbg">Optional: Read your own
+dump with WinDbg</h3>
+<p>Open the saved dump in Microsoft’s <a
+href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/analyzing-a-kernel-mode-dump-file-with-windbg">WinDbg</a>,
+then run:</p>
+<pre class="text"><code>!analyze -v</code></pre>
+<p>Record the bug check and names reported under items such as module or
+image when present. Check for the same pattern in more than one crash.
+If a general Windows kernel file appears, do not delete or replace it.
+The output may simply show where the failure surfaced. Memory dumps can
+contain sensitive information; share them only with trusted support
+through an approved channel. <a
+href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-analyze">Microsoft
+Learn: what the analysis command does</a></p>
+<h2 id="3-change-one-thing-at-a-time">3. Change one thing at a time</h2>
+<ul>
+<li><strong>Crash began after a new device or dock:</strong> Shut down
+and disconnect nonessential accessories. Start with just what you need.
+Reconnect one item at a time only after the machine is stable.</li>
+<li><strong>Crash started after a driver update:</strong> Open
+<strong>Device Manager</strong>, find the affected device, choose
+<strong>Properties → Driver → Roll Back Driver</strong> if the option is
+available, and restart. If the rollback button is unavailable, obtain
+the correct driver from Windows Update or the device or PC manufacturer.
+Don’t use anonymous driver bundles. <a
+href="https://support.microsoft.com/en-us/windows/hardware/drivers/update-drivers-through-device-manager-in-windows">Microsoft:
+Device Manager driver updates and rollback</a></li>
+<li><strong>It only crashes in normal Windows:</strong> Try <a
+href="https://support.microsoft.com/en-us/windows/experience/startup-boot/windows-startup-settings">Safe
+Mode</a> to see whether the issue still happens with a limited set of
+services and drivers. A stable Safe Mode narrows the search, but it
+isn’t conclusive because the PC may not be doing the same work
+there.</li>
+<li><strong>The code or behavior points to hardware:</strong> Check for
+loose external power and blocked vents. Use the PC maker’s documented
+memory and storage tests. If Windows still starts, you can search Start
+for <a
+href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-checks--blue-screens-">Windows
+Memory Diagnostic</a>, save your work, and schedule the check; it
+restarts the PC. A reported error is useful evidence, but one pass does
+not rule out an intermittent fault. A hardware-related code such as <a
+href="https://support.microsoft.com/en-us/windows/experience/performance-optimization/how-to-fix-whea-uncorrectable-error">WHEA_UNCORRECTABLE_ERROR</a>
+is a reason to investigate hardware and drivers, not to replace a part
+based on the code alone.</li>
+</ul>
+<p><strong>Example:</strong> The laptop restarts every time you connect
+an external display after a graphics driver update. Two dumps appear at
+those times. You disconnect the display and reproduce your normal work
+without a crash, then roll back the graphics driver and retest the
+display. If the issue disappears through several attempts at the same
+workload, that’s stronger evidence than a module name by itself.</p>
+<h2 id="when-to-stop-and-ask-for-help">When to stop and ask for
+help</h2>
+<p>Escalate repeated stop errors after a rollback and basic checks,
+hardware test failures, a system that no longer boots, or data you can’t
+afford to lose. Provide the PC model, Windows version, exact code,
+timestamps, recent changes, and any test results. Keep the dump
+available privately. On a work or school device, contact IT before
+replacing drivers, changing firmware settings, or handing over logs.
+Stop immediately if you notice a burning smell or other signs of an
+electrical problem.</p>
+<p aria-label="Windows 11 guide links"><a href="/how-tos#windows-11-guides">All Windows 11 guides</a> · <a href="/windows-11-backup-restore">Previous guide</a> · <a href="/windows-11-secure-computer">Next guide</a></p>
+<section class="article-share" aria-labelledby="article-share-title">
+<h2 id="article-share-title">Share this article</h2>
+<div class="article-share-actions"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-blue-screen-troubleshooting" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://wa.me/?text=Windows%2011%20keeps%20crashing%3F%20How%20to%20troubleshoot%20blue-screen%20and%20stop-code%20errors%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-blue-screen-troubleshooting" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-blue-screen-troubleshooting" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:?subject=Windows%2011%20keeps%20crashing%3F%20How%20to%20troubleshoot%20blue-screen%20and%20stop-code%20errors&amp;body=Windows%2011%20keeps%20crashing%3F%20How%20to%20troubleshoot%20blue-screen%20and%20stop-code%20errors%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-blue-screen-troubleshooting">Email</a><button type="button" data-share-copy hidden>Copy link</button><button type="button" data-share-native hidden>More apps</button></div>
+<p class="article-share-status" role="status" aria-atomic="true"></p>
+<label class="article-share-manual" hidden>Copy this article link<input type="url" readonly value="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-blue-screen-troubleshooting"></label>
+</section>
+</article></main><footer><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · Everyday AI Desk</footer></body></html>

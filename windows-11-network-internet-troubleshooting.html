@@ -1,0 +1,164 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Isolate Wi-Fi, Ethernet, DNS, and IP problems before resetting your connection."><title>How to troubleshoot Windows 11 network and internet problems | Everyday AI Desk</title><link rel="stylesheet" href="/style.css"><script defer src="/analytics-consent.js"></script>
+<link rel="canonical" href="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-network-internet-troubleshooting">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to troubleshoot Windows 11 network and internet problems | Everyday AI Desk">
+<meta property="og:description" content="Isolate Wi-Fi, Ethernet, DNS, and IP problems before resetting your connection.">
+<meta property="og:url" content="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-network-internet-troubleshooting">
+<meta property="og:site_name" content="Everyday AI Desk">
+<meta property="og:image" content="https://everyday-ai-desk.pcguy401.workers.dev/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Everyday AI Desk: AI news, practical guides, and tips.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script defer src="/article-share.js"></script>
+<link rel="stylesheet" href="/article-summary.css">
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">EVERYDAY AI DESK</a><nav aria-label="Main navigation"><a href="/#guides">Guides</a><a href="/ai-news">AI News</a><a href="/how-tos">How To's</a><a href="/tips-and-tricks">Tips and Tricks</a><a href="/about">About</a></nav></header><main id="main" tabindex="-1"><article><span class="tag">Windows 11 guide 2 of 10</span><p><time datetime="2026-12-29">December 29, 2026</time></p><h1>How to troubleshoot Windows 11 network and internet problems</h1><p class="byline"><small>By <a href="/about">Everyday AI Desk</a> · Reviewed <time datetime="2026-12-29">December 29, 2026</time></small></p>
+<p><em>Go from “connected, no internet” to a useful diagnosis: is it the
+PC, Wi-Fi, Ethernet, the router, or DNS?</em></p>
+<p>Windows says you’re connected, but nothing loads. Before you reset
+anything, put your phone on the <strong>same</strong> Wi-Fi and
+temporarily turn off cellular data for that test. If the phone cannot
+get online either, start with the network. If the phone works and the PC
+does not, concentrate on Windows. That one comparison can save you from
+undoing a perfectly good setup.</p>
+<p><strong>Before you start:</strong> Save work, have the Wi-Fi password
+handy, and don’t change IP, DNS, proxy, VPN, router, or firewall
+settings on a managed network without IT approval. Run disruptive steps
+at the PC, not during a remote support session.</p>
+<h2 id="1-isolate-the-fault-before-changing-settings">1. Isolate the
+fault before changing settings</h2>
+<dl class="article-summary"><div class="article-summary-card"><dt>Other sites and apps work; only one fails</dt><dd>The site or app, sign-in page, or a required VPN.</dd></div><div class="article-summary-card"><dt>No device on the same home network can browse</dt><dd>Router or modem, ISP outage, or a shared configuration problem.</dd></div><div class="article-summary-card"><dt>Ethernet works on the affected PC, but Wi-Fi doesn’t</dt><dd>Wireless signal, credentials, Wi-Fi settings, access point, or Wi-Fi
+adapter.</dd></div><div class="article-summary-card"><dt>Wi-Fi works, but Ethernet doesn’t</dt><dd>Cable, router LAN port, dock or adapter, or wired
+configuration.</dd></div><div class="article-summary-card"><dt>Both fail only on this PC</dt><dd>PC configuration, driver, or an approved VPN or proxy that needs
+attention.</dd></div></dl>
+<p>On your own home network, check the modem/router lights and the ISP
+outage page on another connection. If a restart is appropriate,
+power-cycle your own equipment following the provider’s or
+manufacturer’s instructions. A power cycle briefly disconnects everyone;
+it is <strong>not</strong> the recessed factory-reset button, which can
+erase settings. <a
+href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows">Microsoft:
+Fix Wi-Fi connection issues</a>.</p>
+<h2 id="2-check-the-specific-connection">2. Check the specific
+connection</h2>
+<p><strong>Wi-Fi:</strong> Open the taskbar network controls. Verify the
+Wi-Fi toggle, that airplane mode isn’t preventing Wi-Fi, and that you
+joined the correct network. Move closer to the router and retry. If a
+known home network repeatedly rejects you, use <strong>Settings →
+Network &amp; internet → Wi-Fi → Manage known networks</strong>, choose
+the network, select <strong>Forget</strong>, and reconnect with the
+password. On hotel or campus Wi-Fi, complete the network’s sign-in
+portal if required. Confirm you’re on the legitimate network before
+entering any information.</p>
+<p><strong>Ethernet:</strong> Reseat the connection at both ends, test a
+known-good cable, and try another <strong>LAN</strong> port on your
+router. If you use a USB adapter or dock, try a direct connection or
+another supported port. Check <strong>Settings → Network &amp; internet
+→ Ethernet</strong>. If it shows that the cable is disconnected even
+after the swaps, check the adapter or dock rather than starting with
+DNS. <a
+href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-ethernet-connection-problems-in-windows">Microsoft:
+Fix Ethernet connection problems</a>.</p>
+<p><strong>Either connection:</strong> Open <strong>Get Help</strong>
+and look for the <strong>Network and Internet</strong> troubleshooter.
+It can check common causes and suggest targeted fixes. If there’s no
+working connection and Get Help can’t load, continue with the local
+checks below. <a
+href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows">Microsoft:
+Network and Internet troubleshooting</a>.</p>
+<h2 id="3-read-the-ip-and-dns-evidence">3. Read the IP and DNS
+evidence</h2>
+<p>Open <strong>Command Prompt</strong>. Run these read-only checks
+first. The gateway shown below is an example; replace it with your
+active adapter’s <strong>Default Gateway</strong> from the first
+command.</p>
+<pre class="cmd"><code>ipconfig /all
+ping 192.168.1.1
+nslookup www.microsoft.com</code></pre>
+<ul>
+<li><strong><code>ipconfig /all</code>:</strong> Find your active Wi-Fi
+or Ethernet adapter, ignoring disconnected or virtual adapters. Look for
+an IPv4 address, default gateway, DNS servers, and whether DHCP is
+enabled. An address beginning <strong>169.254</strong> with no gateway
+on a home network that normally uses automatic addressing often points
+to failure to get an IPv4 lease from the router’s DHCP service, not to a
+bad website. Reconnect, check the cable or Wi-Fi, and check whether
+other devices are getting normal addresses. This finding alone doesn’t
+rule out working IPv6.</li>
+<li><strong><code>ping</code>:</strong> A reply from your gateway shows
+you can reach that address locally. It doesn’t prove the router has
+internet. No reply isn’t conclusive either, because gateways can ignore
+ping.</li>
+<li><strong><code>nslookup</code>:</strong> If it returns one or more IP
+addresses for the site, the DNS server answered that query. If it times
+out while other connectivity works, check settings for the active
+network, VPN, or DNS. A successful DNS lookup doesn’t prove the browser,
+site, or internet route is healthy.</li>
+</ul>
+<p><a
+href="https://learn.microsoft.com/en-gb/windows-server/administration/windows-commands/ipconfig">Microsoft
+Learn: ipconfig</a> · <a
+href="https://learn.microsoft.com/windows-server/administration/windows-commands/nslookup">Microsoft
+Learn: nslookup</a> · <a
+href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/essential-network-settings-and-tasks-in-windows">Microsoft
+Support: Windows network settings</a>.</p>
+<h2 id="4-change-only-what-the-diagnosis-points-to">4. Change only what
+the diagnosis points to</h2>
+<p>If your home network normally supplies IP settings automatically,
+check that the active connection is set to <strong>Automatic
+(DHCP)</strong> under <strong>IP assignment</strong> in its settings. Do
+not overwrite a known static configuration or use a random address.
+Don’t replace school or work DNS with a public server: internal apps and
+security controls may depend on the assigned servers.</p>
+<p>If DNS appears stale, open <strong>Command Prompt</strong> as
+administrator and run <code>ipconfig /flushdns</code>. If the problem is
+a DHCP lease on an automatically configured home network, run
+<code>ipconfig /renew "Wi-Fi"</code> or
+<code>ipconfig /renew "Ethernet"</code>, using the actual adapter name.
+It can briefly disrupt that connection. Then re-run the read-only
+checks. Neither command repairs a cut cable or an ISP outage.</p>
+<p>If the issue started after a driver update, check the PC or adapter
+manufacturer’s support page for your model. If Wi-Fi is missing, check
+airplane mode and any hardware wireless switch, then see whether the
+adapter appears under <strong>Network adapters</strong> in
+<strong>Device Manager</strong>. Download the proper replacement driver
+over another connection before any driver reinstall; don’t remove your
+last working route online without a fallback. <a
+href="https://support.microsoft.com/en-us/windows/hardware/drivers/update-drivers-through-device-manager-in-windows">Microsoft:
+Update or roll back drivers</a>.</p>
+<h2 id="5-leave-network-reset-until-last">5. Leave Network reset until
+last</h2>
+<p>On a personal PC, use <strong>Settings → Network &amp; internet →
+Advanced network settings → Network reset → Reset now</strong> only
+after the targeted checks. It removes and reinstalls network adapters
+and restores their settings to defaults. Save any needed configuration,
+know how to reconnect, and be prepared to set up VPN software or Hyper-V
+virtual switches again. Known connections might switch to the
+<strong>Public</strong> profile. Leave public networks public; restore
+private sharing only on networks you trust. Restart as prompted. <a
+href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows">Microsoft:
+Network reset and its effects</a>.</p>
+<p><strong>Worked example:</strong> Your phone loads sites on home
+Wi-Fi, but the laptop says “No internet.” The laptop shows
+<strong>169.254.x.x</strong> and no IPv4 gateway, so you reconnect to
+the home network and renew the lease. It gets a normal home IPv4 address
+and gateway, and two unrelated sites load. That evidence points toward a
+local connection or address assignment problem. There’s no reason to
+change DNS after the connection works.</p>
+<p><strong>How to know it worked:</strong> Load two unrelated sites,
+reopen the app that failed, and try again after reconnecting to the
+network. If several devices fail on the same connection, contact the ISP
+or network owner. If the PC alone still fails, record the adapter,
+driver version, error message, date, and which tests worked for IT or
+the hardware manufacturer. Don’t publish screenshots of work-network
+details or internal hostnames.</p>
+<p><em>This guide is based on Microsoft documentation; the example
+illustrates a diagnosis rather than reporting a hands-on test.</em></p>
+<p aria-label="Windows 11 guide links"><a href="/how-tos#windows-11-guides">All Windows 11 guides</a> · <a href="/windows-11-speed-up-slow-computer">Previous guide</a> · <a href="/windows-11-fix-update-errors">Next guide</a></p>
+<section class="article-share" aria-labelledby="article-share-title">
+<h2 id="article-share-title">Share this article</h2>
+<div class="article-share-actions"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-network-internet-troubleshooting" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://wa.me/?text=How%20to%20troubleshoot%20Windows%2011%20network%20and%20internet%20problems%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-network-internet-troubleshooting" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-network-internet-troubleshooting" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:?subject=How%20to%20troubleshoot%20Windows%2011%20network%20and%20internet%20problems&amp;body=How%20to%20troubleshoot%20Windows%2011%20network%20and%20internet%20problems%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-network-internet-troubleshooting">Email</a><button type="button" data-share-copy hidden>Copy link</button><button type="button" data-share-native hidden>More apps</button></div>
+<p class="article-share-status" role="status" aria-atomic="true"></p>
+<label class="article-share-manual" hidden>Copy this article link<input type="url" readonly value="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-network-internet-troubleshooting"></label>
+</section>
+</article></main><footer><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · Everyday AI Desk</footer></body></html>

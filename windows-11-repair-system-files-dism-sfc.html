@@ -1,0 +1,104 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Run DISM and System File Checker in the right order and interpret the results."><title>How to repair corrupted Windows 11 system files with DISM and SFC | Everyday AI Desk</title><link rel="stylesheet" href="/style.css"><script defer src="/analytics-consent.js"></script>
+<link rel="canonical" href="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-repair-system-files-dism-sfc">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to repair corrupted Windows 11 system files with DISM and SFC | Everyday AI Desk">
+<meta property="og:description" content="Run DISM and System File Checker in the right order and interpret the results.">
+<meta property="og:url" content="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-repair-system-files-dism-sfc">
+<meta property="og:site_name" content="Everyday AI Desk">
+<meta property="og:image" content="https://everyday-ai-desk.pcguy401.workers.dev/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Everyday AI Desk: AI news, practical guides, and tips.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script defer src="/article-share.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">EVERYDAY AI DESK</a><nav aria-label="Main navigation"><a href="/#guides">Guides</a><a href="/ai-news">AI News</a><a href="/how-tos">How To's</a><a href="/tips-and-tricks">Tips and Tricks</a><a href="/about">About</a></nav></header><main id="main" tabindex="-1"><article><span class="tag">Windows 11 guide 4 of 10</span><p><time datetime="2026-12-29">December 29, 2026</time></p><h1>How to repair corrupted Windows 11 system files with DISM and SFC</h1><p class="byline"><small>By <a href="/about">Everyday AI Desk</a> · Reviewed <time datetime="2026-12-29">December 29, 2026</time></small></p>
+<p>The Start menu crashes, Settings closes on its own, and a reboot
+hasn’t helped. Before resetting the PC or replacing a DLL, check Windows
+itself. <strong>DISM repairs the Windows component store</strong> that
+supplies replacement files; <strong>System File Checker (SFC) checks
+protected system files</strong> and replaces damaged copies it can
+repair. Run them in that order. <a
+href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files">Microsoft:
+Repair missing or corrupted system files</a>.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>These steps assume Windows starts and you can use an administrator
+account. Save your work, back up important files, and plug in a laptop.
+Install available Windows updates and restart if you can. If an update
+fails, record the error. If the drive keeps disappearing, you see a
+storage-health warning, or ordinary files won’t read, prioritize copying
+irreplaceable data and getting the drive checked. DISM and SFC aren’t
+disk-recovery tools. On a managed PC, contact IT.</p>
+<h2 id="1-repair-the-component-store">1. Repair the component store</h2>
+<p>Search Start for <strong>Command Prompt</strong>, choose <strong>Run
+as administrator</strong>, and run:</p>
+<pre class="bat"><code>DISM.exe /Online /Cleanup-Image /RestoreHealth</code></pre>
+<p>Here, <code>/Online</code> means the Windows installation that’s
+running. DISM normally gets repair content through Windows Update,
+subject to system policy. Let it finish even if the progress indicator
+pauses. If you’re diagnosing rather than repairing,
+<code>/CheckHealth</code> and <code>/ScanHealth</code> can check the
+image, but neither replaces <code>/RestoreHealth</code>. <a
+href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image?view=windows-11">Microsoft
+Learn: Repair a Windows image</a>.</p>
+<h2 id="2-scan-protected-system-files">2. Scan protected system
+files</h2>
+<p>After DISM succeeds, run:</p>
+<pre class="bat"><code>sfc /scannow</code></pre>
+<p>Wait for the final result before deciding what to do next:</p>
+<ul>
+<li><strong>No integrity violations:</strong> No problem was found in
+protected system files. Investigate the original symptom instead of
+repeatedly running SFC.</li>
+<li><strong>Corruption found and repaired:</strong> Restart and try the
+action that used to fail. If it works, run SFC once more if you want to
+verify that no protected-file problem remains.</li>
+<li><strong>Some files could not be repaired:</strong> Record the exact
+message and confirm DISM succeeded. Capture the log before considering a
+repair reinstall.</li>
+<li><strong>The requested operation could not run:</strong> If Windows
+still starts, try SFC in Safe Mode. If the PC won’t start, follow the
+boot-repair guide rather than running an online command against the
+wrong installation.</li>
+</ul>
+<h2 id="if-dism-cant-find-the-source">If DISM can’t find the source</h2>
+<p>Check Windows Update connectivity or ask IT whether repair content is
+restricted. Don’t download individual DLLs or use a repair script from
+an unknown site. An approved alternate source needs to suit the
+installed Windows version, servicing level, and required languages. The
+<code>/LimitAccess</code> option specifically prevents DISM from falling
+back to Windows Update; don’t add it by habit. <a
+href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-a-windows-repair-source?view=windows-11">Microsoft
+Learn: Configure a Windows repair source</a>.</p>
+<p>To extract SFC entries from the system log, run these in elevated
+<strong>Command Prompt</strong>:</p>
+<pre class="bat"><code>findstr /c:&quot;[SR]&quot; &quot;%windir%\Logs\CBS\CBS.log&quot; &gt; &quot;%TEMP%\sfcdetails.txt&quot;
+notepad &quot;%TEMP%\sfcdetails.txt&quot;</code></pre>
+<p>Use timestamps to identify the latest run. Record the
+<code>winver</code> version and build, the exact error, and what you
+already tried. Give logs only to a trusted support contact.</p>
+<h2 id="verify-the-result-before-doing-more">Verify the result before
+doing more</h2>
+<p>Suppose Settings crashed whenever you opened <strong>System →
+Display</strong>. After repair and restart, open that page twice, then
+try a different Settings page. If just one third-party app still fails,
+troubleshoot it separately. SFC doesn’t repair personal files,
+third-party apps, or hardware.</p>
+<p>If several Windows features still fail but Windows boots, look for
+<strong>Settings → System → Recovery → Fix problems using Windows Update
+→ Reinstall now</strong>. Microsoft says this option reinstalls the
+current Windows version while preserving apps, files, and settings. The
+option isn’t present on every system. Back up first and keep the PC
+powered and online. If it’s missing or Windows won’t start, use the
+recovery decision guide before resetting. <a
+href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/fix-issues-by-reinstalling-the-current-version-of-windows">Microsoft:
+Reinstall the current Windows version</a> and <a
+href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows">Windows
+recovery options</a>.</p>
+<p aria-label="Windows 11 guide links"><a href="/how-tos#windows-11-guides">All Windows 11 guides</a> · <a href="/windows-11-fix-update-errors">Previous guide</a> · <a href="/windows-11-create-manage-user-accounts">Next guide</a></p>
+<section class="article-share" aria-labelledby="article-share-title">
+<h2 id="article-share-title">Share this article</h2>
+<div class="article-share-actions"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-repair-system-files-dism-sfc" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://wa.me/?text=How%20to%20repair%20corrupted%20Windows%2011%20system%20files%20with%20DISM%20and%20SFC%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-repair-system-files-dism-sfc" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-repair-system-files-dism-sfc" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:?subject=How%20to%20repair%20corrupted%20Windows%2011%20system%20files%20with%20DISM%20and%20SFC&amp;body=How%20to%20repair%20corrupted%20Windows%2011%20system%20files%20with%20DISM%20and%20SFC%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-repair-system-files-dism-sfc">Email</a><button type="button" data-share-copy hidden>Copy link</button><button type="button" data-share-native hidden>More apps</button></div>
+<p class="article-share-status" role="status" aria-atomic="true"></p>
+<label class="article-share-manual" hidden>Copy this article link<input type="url" readonly value="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-repair-system-files-dism-sfc"></label>
+</section>
+</article></main><footer><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · Everyday AI Desk</footer></body></html>

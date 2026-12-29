@@ -1,0 +1,162 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Try Startup Repair, Safe Mode, or a targeted rollback before considering a reset."><title>Windows 11 won’t start: A repair plan that puts your files first | Everyday AI Desk</title><link rel="stylesheet" href="/style.css"><script defer src="/analytics-consent.js"></script>
+<link rel="canonical" href="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-wont-boot-repair">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows 11 won’t start: A repair plan that puts your files first | Everyday AI Desk">
+<meta property="og:description" content="Try Startup Repair, Safe Mode, or a targeted rollback before considering a reset.">
+<meta property="og:url" content="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-wont-boot-repair">
+<meta property="og:site_name" content="Everyday AI Desk">
+<meta property="og:image" content="https://everyday-ai-desk.pcguy401.workers.dev/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Everyday AI Desk: AI news, practical guides, and tips.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script defer src="/article-share.js"></script>
+<link rel="stylesheet" href="/article-summary.css">
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">EVERYDAY AI DESK</a><nav aria-label="Main navigation"><a href="/#guides">Guides</a><a href="/ai-news">AI News</a><a href="/how-tos">How To's</a><a href="/tips-and-tricks">Tips and Tricks</a><a href="/about">About</a></nav></header><main id="main" tabindex="-1"><article><span class="tag">Windows 11 guide 10 of 10</span><p><time datetime="2026-12-29">December 29, 2026</time></p><h1>Windows 11 won’t start: A repair plan that puts your files first</h1><p class="byline"><small>By <a href="/about">Everyday AI Desk</a> · Reviewed <time datetime="2026-12-29">December 29, 2026</time></small></p>
+<p>You press the power button. The logo appears, the dots spin, and the
+PC restarts instead of showing the sign-in screen. It’s tempting to grab
+a USB installer and start over. Don’t click <strong>Install</strong>
+yet. A boot loop after an update may need a rollback, not a wipe.</p>
+<p>This guide takes the least disruptive route first. If the files on
+the drive are irreplaceable and you don’t have a verified backup, stop
+before a reset, a reinstall, or any step that would erase a drive.</p>
+<figure style="margin:1.4rem 0"><img src="/examples/windows-11-startup-repair-order.svg" width="660" height="400" style="max-width:100%;height:auto" loading="lazy" alt="First check power and display, then open Windows Recovery, try Startup Repair, and verify a backup before resetting."><figcaption>Starting order for a PC that will not boot. If the drive is missing or irreplaceable files are unprotected, stop before a reset.</figcaption></figure><h2 id="1-work-out-where-startup-stops">1. Work out where startup
+stops</h2>
+<dl class="article-summary"><div class="article-summary-card"><dt>No power light, fan, or startup logo</dt><dd>Check the outlet, power cable or correct charger. On a desktop,
+check that the monitor has power and is on the right input. If there is
+still no sign of power on known-good equipment, Windows repair tools
+cannot help.</dd></div><div class="article-summary-card"><dt>A blank screen but the PC is on, or you can hear it reach
+sign-in</dt><dd>Check the display cable, input, and external monitor or dock. If
+Windows appears to be running behind the blank screen, try
+<strong>Windows+Ctrl+Shift+B</strong> to restart the graphics
+driver.</dd></div><div class="article-summary-card"><dt>Firmware says no boot device or cannot see the system drive</dt><dd>Remove unintended boot media and recheck. A consistently missing
+drive warrants hardware support, especially if you need its data. Don’t
+initialize or format it to make it appear.</dd></div><div class="article-summary-card"><dt>Windows logo, automatic repair loop, or stop error before
+sign-in</dt><dd>Continue with the Windows Recovery Environment steps below. Record
+any error code or message exactly.</dd></div></dl>
+<p>Shut down and unplug nonessential USB accessories and docks before
+one normal startup attempt. Keep a known-good display, keyboard and
+power connection. Don’t interrupt an obvious firmware update. <a
+href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/troubleshooting-blank-screens-in-windows">Microsoft:
+troubleshooting a blank screen</a></p>
+<h2 id="2-get-into-the-recovery-menus">2. Get into the recovery
+menus</h2>
+<p><strong>Windows Recovery Environment</strong>, or WinRE, is the set
+of repair menus outside the normal Windows desktop. It is not a reset by
+itself.</p>
+<ul>
+<li>If you can reach a sign-in screen, hold <strong>Shift</strong> while
+you select <strong>Power → Restart</strong>. If you can sign in, another
+route is <strong>Settings → System → Recovery → Advanced startup →
+Restart now</strong>.</li>
+<li>If <strong>Automatic Repair</strong> appears after a failed start,
+select its advanced options. If normal Windows startup repeatedly fails
+and you cannot open recovery another way, Microsoft documents
+interrupting <strong>normal Windows startup</strong> twice and letting
+the third start continue into Automatic Repair. Use that only as a
+fallback. Don’t interrupt an update, firmware operation, reset, or
+active repair.</li>
+<li>If the recovery menu never appears, boot from a Windows recovery USB
+or create official Windows 11 installation media on a working PC. Use a
+blank USB drive of at least 8 GB; the creation process erases the USB.
+Choose the USB from the PC maker’s documented boot menu. In Windows
+Setup, pick the repair option instead of installing Windows. If the
+official tool offers different media for your processor architecture,
+use the one for your PC.</li>
+</ul>
+<p>Have the <strong>BitLocker recovery key</strong> available if the PC
+is encrypted. Match the key ID on the screen to the key in the account,
+in your saved copy, or with your IT administrator. Don’t share the key
+publicly and don’t assume it is the same as your Windows password. If
+you can’t find it and need the data, stop before resetting or
+reinstalling. <a
+href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment">Microsoft:
+Windows RE and its entry points</a> · <a
+href="https://support.microsoft.com/en-gb/windows/deployment/install-upgrade/create-installation-media-for-windows">Microsoft:
+create installation media</a> · <a
+href="https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key">Microsoft:
+find a BitLocker recovery key</a></p>
+<h2
+id="3-try-startup-repair-then-choose-a-repair-based-on-what-changed">3.
+Try Startup Repair, then choose a repair based on what changed</h2>
+<p>In WinRE, go to <strong>Troubleshoot → Advanced options → Startup
+Repair</strong> and follow the prompts. It checks for some damaged
+startup files or boot configuration problems. Record its result; if it
+reports that it couldn’t repair the PC, repeatedly running the same tool
+is unlikely to add useful evidence. <a
+href="https://support.microsoft.com/en-us/windows/experience/startup-boot/startup-repair">Microsoft:
+Startup Repair</a></p>
+<p>Next, pick the option that fits the evidence, not whichever one
+sounds strongest:</p>
+<ul>
+<li><strong>A routine Windows update immediately preceded the
+failure:</strong> In <strong>Advanced options</strong>, open
+<strong>Uninstall Updates</strong> and select <strong>Uninstall latest
+quality update</strong> if that matches the change you saw. Some updates
+aren’t removable. If the problem began after a major Windows version
+upgrade, use the applicable rollback option only if Windows offers it.
+If a security update was removed, reinstall a fixed or approved update
+when available. <a
+href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/how-to-uninstall-a-windows-update">Microsoft:
+uninstall a Windows update</a></li>
+<li><strong>A new driver or startup app looks suspicious:</strong> Go to
+<strong>Advanced options → Startup Settings → Restart</strong>, then
+choose <strong>4</strong> or <strong>F4</strong> for Safe Mode. Use
+<strong>5</strong> or <strong>F5</strong> only if you need the
+additional networking services. If Safe Mode starts, make a backup, undo
+the specific app or driver change, and restart normally. Safe Mode is a
+way to investigate, not proof that hardware is fine. <a
+href="https://support.microsoft.com/en-us/windows/experience/startup-boot/windows-startup-settings">Microsoft:
+Windows Startup Settings</a></li>
+<li><strong>A recent system change broke Windows and there’s an earlier
+restore point:</strong> In <strong>Advanced options</strong>, choose
+<strong>System Restore</strong>. Review the point and affected apps when
+available. System Restore rolls back system files, settings, and
+recently installed software; it is not a way to recover deleted personal
+files. On some newer Windows 11 configurations a different option called
+<strong>Point-in-time restore</strong> may appear; Microsoft says that
+tool can roll back personal files too. Don’t choose it without
+protecting newer files and understanding the selected restore date. <a
+href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/system-restore">Microsoft:
+System Restore</a> · <a
+href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows">Microsoft:
+recovery option differences</a></li>
+</ul>
+<h2 id="4-reset-or-reinstall-only-after-you-have-a-way-back">4. Reset or
+reinstall only after you have a way back</h2>
+<p>If you’ve ruled out obvious hardware problems, tried the relevant
+repairs, and verified your backups, <strong>Troubleshoot → Reset this
+PC</strong> is a later option. <strong>Keep my files</strong> reinstalls
+Windows and is intended to retain your personal files, but it removes
+apps and settings. It is not a substitute for a backup. <strong>Remove
+everything</strong> also deletes personal files. <strong>Cloud
+download</strong> obtains fresh Windows files and requires a usable
+network; <strong>Local reinstall</strong> uses files already on the PC
+and may be a poor choice if those files are damaged. Keep the PC
+connected to power and don’t force it off during reset. <a
+href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/reset-your-pc">Microsoft:
+Reset your PC</a></p>
+<p>A clean installation from USB can erase files, apps, and recovery
+partitions. If you are unsure which disk the installer lists, don’t
+delete anything. If the internal drive has disappeared, the machine
+shows electrical damage, or recovery tools cannot see a readable system,
+ask for hardware or data-recovery help before proceeding. On a work or
+school PC, contact IT before booting external media or changing recovery
+settings.</p>
+<h2 id="a-realistic-first-pass">A realistic first pass</h2>
+<p>Suppose the PC reaches Automatic Repair the morning after a routine
+update, with no hardware changes. Disconnect the dock, find your
+recovery key, and try Startup Repair once. If it can’t fix the problem,
+uninstall the latest quality update, then see whether you can sign in.
+After any successful repair, back up important files, open a few to
+verify they are intact, and do two normal restarts before calling it
+fixed. If the loop returns, note the exact stage and code and pass that
+record to support instead of wiping the PC.</p>
+<p aria-label="Windows 11 guide links"><a href="/how-tos#windows-11-guides">All Windows 11 guides</a> · <a href="/windows-11-secure-computer">Previous guide</a></p>
+<section class="article-share" aria-labelledby="article-share-title">
+<h2 id="article-share-title">Share this article</h2>
+<div class="article-share-actions"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-wont-boot-repair" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://wa.me/?text=Windows%2011%20won%E2%80%99t%20start%3A%20A%20repair%20plan%20that%20puts%20your%20files%20first%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-wont-boot-repair" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-wont-boot-repair" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:?subject=Windows%2011%20won%E2%80%99t%20start%3A%20A%20repair%20plan%20that%20puts%20your%20files%20first&amp;body=Windows%2011%20won%E2%80%99t%20start%3A%20A%20repair%20plan%20that%20puts%20your%20files%20first%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-wont-boot-repair">Email</a><button type="button" data-share-copy hidden>Copy link</button><button type="button" data-share-native hidden>More apps</button></div>
+<p class="article-share-status" role="status" aria-atomic="true"></p>
+<label class="article-share-manual" hidden>Copy this article link<input type="url" readonly value="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-wont-boot-repair"></label>
+</section>
+</article></main><footer><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · Everyday AI Desk</footer></body></html>

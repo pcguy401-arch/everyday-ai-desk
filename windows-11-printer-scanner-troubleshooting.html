@@ -1,0 +1,121 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Find out whether a print or scan failure comes from Windows, the network, or the device."><title>How to fix printer and scanner problems in Windows 11 | Everyday AI Desk</title><link rel="stylesheet" href="/style.css"><script defer src="/analytics-consent.js"></script>
+<link rel="canonical" href="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-printer-scanner-troubleshooting">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to fix printer and scanner problems in Windows 11 | Everyday AI Desk">
+<meta property="og:description" content="Find out whether a print or scan failure comes from Windows, the network, or the device.">
+<meta property="og:url" content="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-printer-scanner-troubleshooting">
+<meta property="og:site_name" content="Everyday AI Desk">
+<meta property="og:image" content="https://everyday-ai-desk.pcguy401.workers.dev/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Everyday AI Desk: AI news, practical guides, and tips.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script defer src="/article-share.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">EVERYDAY AI DESK</a><nav aria-label="Main navigation"><a href="/#guides">Guides</a><a href="/ai-news">AI News</a><a href="/how-tos">How To's</a><a href="/tips-and-tricks">Tips and Tricks</a><a href="/about">About</a></nav></header><main id="main" tabindex="-1"><article><span class="tag">Windows 11 guide 6 of 10</span><p><time datetime="2026-12-29">December 29, 2026</time></p><h1>How to fix printer and scanner problems in Windows 11</h1><p class="byline"><small>By <a href="/about">Everyday AI Desk</a> · Reviewed <time datetime="2026-12-29">December 29, 2026</time></small></p>
+<p>You click Print, nothing happens, and clicking again only makes the
+queue longer. Stop resending the document. A test page, a look at the
+queue, and one scan can tell you whether the problem is the app,
+Windows, the network, or the device.</p>
+<h2 id="1-find-where-the-job-stops">1. Find where the job stops</h2>
+<p>Check the printer’s display for a jam, open cover, empty tray, or
+supply warning. Make sure it’s powered on and awake. With USB, reseat
+the cable and try a direct port rather than a hub. With Wi-Fi or
+Ethernet, check the printer’s network status screen. A phone using
+cellular data or a laptop on isolated guest Wi-Fi is not a valid
+same-network test.</p>
+<p>In <strong>Settings → Bluetooth &amp; devices → Printers &amp;
+scanners</strong>, select the intended device, then choose
+<strong>Printer properties → General → Print Test Page</strong>. <a
+href="https://support.microsoft.com/en-us/windows/hardware/printer/fix-printing-problems-in-word-excel-or-other-apps#step-4-print-a-test-page-from-windows-11">Microsoft:
+Print a Windows test page</a>.</p>
+<ul>
+<li><strong>The test prints, but one app fails:</strong> Try a short new
+document. Check the chosen printer, paper size, and whether you selected
+a PDF destination. If the new document prints, focus on the original
+file.</li>
+<li><strong>The test fails, but others can print:</strong> Check this
+PC’s queue, connection, and driver.</li>
+<li><strong>Nobody can print, or the printer won’t print its own test
+page:</strong> Start at the printer’s panel or consult the manufacturer.
+Reinstalling Windows won’t fix a physical jam.</li>
+</ul>
+<p>Run the printer troubleshooter in <strong>Get Help</strong> if the
+cause is still unclear. <a
+href="https://support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows">Microsoft:
+Fix printer connection and printing problems</a>.</p>
+<h2 id="2-unstick-a-queue-without-clearing-everyones-work">2. Unstick a
+queue without clearing everyone’s work</h2>
+<ol type="1">
+<li>In <strong>Printers &amp; scanners</strong>, select the printer,
+open its queue, and cancel your stuck job or duplicate submissions. Ask
+the print administrator before touching another person’s jobs or a
+shared print server.</li>
+<li>If cancellation hangs on a PC you administer, press
+<strong>Windows+R</strong>, enter <code>services.msc</code>, then find
+<strong>Print Spooler</strong>. Right-click it and select
+<strong>Restart</strong>. This can briefly interrupt local
+printing.</li>
+<li><strong>If jobs still won’t clear:</strong> Stop <strong>Print
+Spooler</strong> in Services. In File Explorer, open
+<code>%WINDIR%\System32\spool\PRINTERS</code> and delete the queued
+files <strong>inside that folder only</strong>, not the folder itself.
+Start <strong>Print Spooler</strong> again. This discards queued jobs on
+that PC, so make sure you can resend anything that still matters. Print
+one fresh test page before resending the original. <a
+href="https://support.microsoft.com/en-us/windows/hardware/printer/fix-print-job-stuck-in-queue-errors-in-windows">Microsoft:
+Clear a stuck print queue</a>.</li>
+</ol>
+<h2 id="3-reconnect-a-network-printer-and-check-its-driver">3. Reconnect
+a network printer and check its driver</h2>
+<p>For a wireless printer, start with the same trusted network. Guest
+network isolation can interfere with discovery. Open <strong>Printers
+&amp; scanners → Add device</strong>, wait for the list to populate, and
+select the right model. If discovery fails on your own network, use
+manual add and the address on the printer’s network screen or the
+hostname supplied by your administrator. If another Windows PC shares
+the printer, that PC needs to be reachable; use the share name the
+administrator supplies. <a
+href="https://support.microsoft.com/en-us/windows/hardware/printer/add-or-install-a-printer-in-windows">Microsoft:
+Install a printer</a> and <a
+href="https://support.microsoft.com/en-us/windows/hardware/printer/share-a-printer-as-a-network-printer">Microsoft:
+Share a printer</a>.</p>
+<p>Use Windows Update or the manufacturer’s official site for drivers
+for the exact model and Windows architecture. Skip third-party
+driver-download sites. On Windows on Arm, try the built-in <strong>Add
+device</strong> route if a manufacturer installer fails, unless it gives
+specific Arm guidance. If Windows protected print mode is managed by
+your organization, don’t disable it to force a legacy driver. <a
+href="https://support.microsoft.com/en-us/windows/hardware/printer/download-and-install-the-latest-printer-drivers">Microsoft:
+Get printer drivers</a> and <a
+href="https://learn.microsoft.com/en-us/windows/modern-print/windows-protected-print-mode/windows-protected-print-mode">Microsoft
+Learn: Protected print mode</a>.</p>
+<h2 id="4-if-it-prints-but-wont-scan">4. If it prints but won’t
+scan</h2>
+<p>In <strong>Printers &amp; scanners</strong>, select the multifunction
+device and look for <strong>Scanner settings</strong>. If it’s missing,
+reconnect over USB or the same network, use <strong>Add device</strong>,
+and check the manufacturer’s scan-setup guide. Older models may need a
+separate compatible scan component.</p>
+<p>Once Windows detects it, open <strong>Windows Scan</strong>,
+available from Microsoft Store if needed. Select the scanner and
+<strong>Flatbed</strong> or <strong>Feeder</strong>, then choose an
+image format and save location. Scan one non-sensitive page and open the
+result. The default location is <strong>Pictures → Scans</strong>.
+Windows Scan supports common image formats; for multi-page PDF, use a
+trusted app that offers that output. <a
+href="https://support.microsoft.com/en-us/windows/hardware/printer/install-and-use-a-scanner-in-windows">Microsoft:
+Install and use a scanner</a>.</p>
+<p><strong>Example:</strong> The shop’s all-in-one prints a test page,
+but Windows Scan can’t see it. Don’t clear the print spooler: printing
+passed. Check whether the model supports scanning over the current
+connection and whether Windows detects the scan function. If you call
+support, give the model, connection type, exact error, and the results
+of the device test, Windows test page, and sample scan.</p>
+<p aria-label="Windows 11 guide links"><a href="/how-tos#windows-11-guides">All Windows 11 guides</a> · <a href="/windows-11-create-manage-user-accounts">Previous guide</a> · <a href="/windows-11-backup-restore">Next guide</a></p>
+<section class="article-share" aria-labelledby="article-share-title">
+<h2 id="article-share-title">Share this article</h2>
+<div class="article-share-actions"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-printer-scanner-troubleshooting" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://wa.me/?text=How%20to%20fix%20printer%20and%20scanner%20problems%20in%20Windows%2011%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-printer-scanner-troubleshooting" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-printer-scanner-troubleshooting" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:?subject=How%20to%20fix%20printer%20and%20scanner%20problems%20in%20Windows%2011&amp;body=How%20to%20fix%20printer%20and%20scanner%20problems%20in%20Windows%2011%0Ahttps%3A%2F%2Feveryday-ai-desk.pcguy401.workers.dev%2Fwindows-11-printer-scanner-troubleshooting">Email</a><button type="button" data-share-copy hidden>Copy link</button><button type="button" data-share-native hidden>More apps</button></div>
+<p class="article-share-status" role="status" aria-atomic="true"></p>
+<label class="article-share-manual" hidden>Copy this article link<input type="url" readonly value="https://everyday-ai-desk.pcguy401.workers.dev/windows-11-printer-scanner-troubleshooting"></label>
+</section>
+</article></main><footer><a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · Everyday AI Desk</footer></body></html>
